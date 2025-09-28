@@ -6,11 +6,6 @@ import (
 )
 
 func NextDayHandler(w http.ResponseWriter, req *http.Request) {
-	if req.Method != http.MethodGet {
-		http.Error(w, "Метод не поддерживается", http.StatusMethodNotAllowed)
-		return
-	}
-
 	var now time.Time
 	if req.FormValue("now") == "" {
 		now = time.Now().UTC()

@@ -8,6 +8,8 @@ import (
 	"github.com/kotanya/final-task-13-14th-sprint/pkg/api"
 )
 
+const adress = ":7540"
+
 func Run() {
 
 	router := chi.NewRouter()
@@ -18,10 +20,10 @@ func Run() {
 	router.Put("/api/task", api.PutTaskHandler)
 	router.Delete("/api/task", api.DeleteTaskHandler)
 	router.Post("/api/task/done", api.DoneTaskHandler)
-
 	router.Handle("/*", http.FileServer(http.Dir("web")))
 
-	if err := http.ListenAndServe(":7540", router); err != nil {
+	log.Printf("Start on http://localhost%s", adress)
+	if err := http.ListenAndServe(adress, router); err != nil {
 		log.Fatalf("http.ListenAndServe: %v", err)
 	}
 }

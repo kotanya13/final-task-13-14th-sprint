@@ -9,13 +9,13 @@ import (
 func DeleteTaskHandler(w http.ResponseWriter, req *http.Request) {
 	id := req.FormValue("id")
 	if id == "" {
-		writeError(w, "error: Задача не найдена")
+		writeError(w, "error: Задача не найдена", http.StatusBadRequest)
 		return
 	}
 
 	err := db.DeleteTask(id)
 	if err != nil {
-		writeError(w, err.Error())
+		writeError(w, err.Error(), http.StatusNotFound)
 		return
 	}
 	writeJSON(w, map[string]any{})

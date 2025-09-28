@@ -34,7 +34,6 @@ func Init(dbFile string) error {
 	if err != nil {
 		return err
 	}
-
 	if install {
 		// Выполняем SQL-запрос для создания таблицы и индекса
 		_, err = DB.Exec(schema)

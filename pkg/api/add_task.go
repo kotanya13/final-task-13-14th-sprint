@@ -14,21 +14,21 @@ func AddTaskHandler(w http.ResponseWriter, req *http.Request) {
 	var task db.Task
 	// десериализуем JSON в переменную var task db.Task.
 	if err := json.NewDecoder(req.Body).Decode(&task); err != nil {
-		writeError(w, "ошибка десериализации JSON")
+		writeError(w, "ошибка десериализации JSON", http.StatusBadRequest)
 		return
 	}
 	if task.Title == "" {
-		writeError(w, "не указан заголовок задачи")
+		writeError(w, "не указан заголовок задачи", http.StatusBadRequest)
 		return
 	}
 	err := checkDate(&task)
 	if err != nil {
-		writeError(w, err.Error())
+		writeError(w, err.Error(), http.StatusBadRequest)
 		return
 	}
 	id, err := db.AddTask(&task)
 	if err != nil {
-		writeError(w, err.Error())
+		writeError(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
 
@@ -67,9 +67,9 @@ func writeJSON(w http.ResponseWriter, data any) {
 	_ = json.NewEncoder(w).Encode(data)
 }
 
-func writeError(w http.ResponseWriter, message string) {
+func writeError(w http.ResponseWriter, message string, statusCode int) {
 	w.Header().Set("Content-Type", "application/json; caharset=utf-8")
-
+	w.WriteHeader(statusCode)
 	if err := json.NewEncoder(w).Encode(map[string]string{"error": message}); err != nil {
 		log.Printf("ошибка при сериализации данных: %v\n", err)
 	}
